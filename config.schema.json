@@ -1,0 +1,77 @@
+{
+  "pluginAlias": "AnkerPrime",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "The Anker Prime Charging Station shows up as one power strip named Prime Station. Open it for USB-C 1, USB-C 2, USB-C 3, USB-C 4, AC 1, and AC 2. Each outlet keeps its own name. Say turn on USB-C 1, or turn off AC 2. The USB-A ports have no relay, so they stay live and are not on the strip. The station has no local control. This uses the Anker account the station is bound to. Your password stays in this Homebridge config.",
+  "footerDisplay": "Leave the serial list empty to show every Prime on the account. Add serials to show only those devices. If the Anker app is signed into a different country than this form, the station will not be found.",
+  "strictValidation": false,
+  "schema": {
+    "type": "object",
+    "required": ["name", "email", "password"],
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Anker Prime",
+        "minLength": 1,
+        "description": "Name of this plugin in Homebridge. It is not the Home tile."
+      },
+      "stripName": {
+        "title": "Power strip name",
+        "type": "string",
+        "default": "Prime Station",
+        "description": "Home tile title. Prime, Station, and Charger are rewritten to Prime Station so the outlets are not all labeled with the tile name."
+      },
+      "email": {
+        "title": "Anker email",
+        "type": "string",
+        "format": "email",
+        "placeholder": "you@example.com",
+        "description": "The email you use in the Anker app."
+      },
+      "password": {
+        "title": "Password",
+        "type": "string",
+        "widget": "password",
+        "description": "Stored only in Homebridge config.json on this bridge."
+      },
+      "country": {
+        "title": "Country",
+        "type": "string",
+        "default": "US",
+        "oneOf": [
+          { "title": "United States", "enum": ["US"] },
+          { "title": "Canada", "enum": ["CA"] },
+          { "title": "United Kingdom", "enum": ["UK"] },
+          { "title": "Germany", "enum": ["DE"] },
+          { "title": "Australia", "enum": ["AU"] }
+        ],
+        "description": "Must match the country on the Anker account. United States and Canada use the US cloud. United Kingdom and Germany use the EU cloud."
+      },
+      "timezone": {
+        "title": "Timezone",
+        "type": "string",
+        "default": "America/Los_Angeles",
+        "placeholder": "America/Los_Angeles",
+        "description": "IANA timezone sent with login. Example: America/Los_Angeles."
+      },
+      "serial": {
+        "title": "Station serials",
+        "type": "array",
+        "items": {
+          "title": "Serial",
+          "type": "string"
+        },
+        "description": "Leave empty to show every Prime on the account. Add a serial for each device you want."
+      },
+      "pollInterval": {
+        "title": "Status refresh (seconds)",
+        "type": "integer",
+        "default": 45,
+        "minimum": 15,
+        "maximum": 300,
+        "description": "How often Home asks the station for a full status. Port taps are sent immediately."
+      }
+    }
+  }
+}

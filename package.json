@@ -1,0 +1,52 @@
+{
+  "name": "@allenveach/homebridge-anker-prime",
+  "displayName": "Anker Prime",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Homebridge platform for the Anker Prime Charging Station. Each USB-C and AC port is its own outlet.",
+  "author": "aveach",
+  "license": "MIT",
+  "homepage": "https://github.com/aveach/homebridge-anker-prime#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aveach/homebridge-anker-prime.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aveach/homebridge-anker-prime/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "anker",
+    "prime",
+    "charging-station",
+    "power-strip",
+    "outlet"
+  ],
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=18.20.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "files": [
+    "dist",
+    "config.schema.json",
+    "icon.png",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "mqtt": "^5.14.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "homebridge": "^2.4.0",
+    "typescript": "^5.7.0"
+  }
+}
